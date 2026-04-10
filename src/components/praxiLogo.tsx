@@ -9,7 +9,7 @@ interface PraxiLogoProps {
 
 const PraxiLogo: React.FC<PraxiLogoProps> = ({ className = '', onClick, alt}) => {
     return (
-    <img src={praxiLogo} alt={alt} onClick={onClick} className={`h-[152px] md:h-[304px] cursor-pointer ${className}`}/>
+    <img src={praxiLogo} alt={alt} onClick={onClick} className={`h-12 sm:h-14 lg:h-16 cursor-pointer ${className}`}/>
     );
 };
 

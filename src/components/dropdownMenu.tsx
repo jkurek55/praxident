@@ -9,10 +9,11 @@ interface dropdownMenuProps{
 }
 
 
-const DropdownMenu: React.FC<dropdownMenuProps> = ({children, className, ref, relativeY}) => {
+const DropdownMenu: React.FC<dropdownMenuProps> = ({children, className, ref}) => {
     return (
-        <div ref={ref} className={`absolute xl:hidden top-9 right-[0] w-[400px] bg-[#C9C9C9]`}>
-            <div className={`grid grid-rows-3 justify-items-stretch ${className}`}>
+        <div ref={ref} className={`absolute top-full right-0 w-56
+            bg-white shadow-lg border border-gray-100 xl:hidden`}>
+            <div className={`flex flex-col ${className}`}>
                 {children}
             </div>
         </div>

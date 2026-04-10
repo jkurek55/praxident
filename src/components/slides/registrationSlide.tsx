@@ -13,22 +13,22 @@ const Row:React.FC<rowProps> = ({children, className}) => {
             w-5 xs:w-8 sm:w-6 md:w-8 lg:w-10 xl:w-12 2xl:w-12
             h-5 xs:h-8 sm:h-6 md:h-8 lg:h-10 xl:h-12 2xl:h-12
             `}/>
-        <div className={` ${className}`} > {children} </div>
+        <div className={`${className}`}>{children}</div>
     </div>
     )
 }
 
 const RegistrationSlide: React.FC = () => {
     return (
-        <section >
+        <section className="bg-white border-t-4 border-orange-500">
             <div className={`
             grid grid-cols-1 sm:grid-cols-2
             font-light
-            xl:h-[1000px] 2xl:h-[1200px] 
-            text-xl xs:text-2xl sm:text-xl md:text-2xl lg:text-4xl xl:text-5xl
+            xl:h-[1000px] 2xl:h-[1200px]
+            text-base xs:text-xl sm:text-xl md:text-2xl lg:text-4xl xl:text-5xl
             `}>
                 <div className="grid grid-rows-8 text-center
-                sm:pt-24">
+                py-10 sm:py-0 sm:pt-24">
                     <Row className={`pl-8`}>Rejestracja czynna od poniedziałku do piątku w godzinach:</Row>
                     <div className="row-span-5">
                         Poniedziałek: 11:30 - 19:00 <br />
@@ -38,13 +38,12 @@ const RegistrationSlide: React.FC = () => {
                         Piątek: 8:30 - 16:00 <br />
                     </div>
                 </div>
-                <img  className={`
+                <img className={`
                 hidden sm:block
-                xl:h-[1000px]  2xl:h-[1200px] 
+                xl:h-[1000px] 2xl:h-[1200px]
                 object-contain
                 `} src={registrationDesk} alt="registration desk" />
             </div>
-
         </section>
     )
 }

@@ -1,9 +1,13 @@
-import React from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageContainer from '../components/pageContainer';
-import praxiLogo from '../images/praxiLogo.webp'
 import TextLabel from '../components/textLabel';
 import CustomFooter from '../components/customFooter';
+import HeaderRow from '../components/headerRow';
+import PraxiLogo from '../components/praxiLogo';
+import { Button, BlackButton, DashedButton } from '../components/buttons';
+import MenuButton from '../components/menuButton';
+import DropdownMenu from '../components/dropdownMenu';
 
 
 interface containerProps{
@@ -64,24 +68,61 @@ const SubTableContainer: React.FC<containerProps> = ({children, className}) => {
 
 const CennikUslug: React.FC = () => {
   const navigate = useNavigate()
+  const menuRef = useRef<HTMLDivElement | null>(null);
+  const [showDropdownMenu, setShowDropdownMenu] = useState<boolean>(false)
+
+  const goHome = useCallback(() => {
+    setShowDropdownMenu(false)
+    navigate('/')
+  }, [navigate])
+
+  const goToCennik = useCallback(() => {
+    setShowDropdownMenu(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+  }, [])
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setShowDropdownMenu(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
     <PageContainer>
-        <div className='
-        grid grid-flow-col  
-        h-[250px] xs:h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] xl:h-[800px] 2xl:h-[1000px]
-        items-center content-center p-8'>
-          <img onClick={() => navigate('/praxident')} src={praxiLogo} alt=""
-          className='h-[100px] xs:h-[120px] sm:h-[150px] lg:h-[240px] xl:h-[320px]' />
-          <TextLabel className={`
-            text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 
-            xl:pb-8
-            `} >CENNIK USŁUG</TextLabel>
-        </div>
-        <Wybielanie/>
-        <StomatologiaDziecieca/>
-        <Protetyka/>
-        <CustomFooter/>
-
+      <HeaderRow>
+        <PraxiLogo alt='praxident-logo' onClick={goHome} />
+        <nav className="hidden xl:flex items-center gap-2">
+          <Button onClick={goHome}>START</Button>
+          <DashedButton onClick={goToCennik}>ZABIEGI</DashedButton>
+          <BlackButton onClick={goHome}>KONTAKT</BlackButton>
+        </nav>
+        <MenuButton onClick={() => setShowDropdownMenu(!showDropdownMenu)}/>
+        {showDropdownMenu && (
+          <DropdownMenu ref={menuRef} relativeY={50}>
+            <Button onClick={goHome}>START</Button>
+            <DashedButton onClick={goToCennik}>ZABIEGI</DashedButton>
+            <BlackButton onClick={goHome}>KONTAKT</BlackButton>
+          </DropdownMenu>
+        )}
+      </HeaderRow>
+      <div className='flex items-center justify-center
+        py-10 xs:py-12 sm:py-16 md:py-20 lg:py-24 xl:py-28'>
+        <TextLabel className={`
+          text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl
+          `}>CENNIK USŁUG</TextLabel>
+      </div>
+      <Wybielanie/>
+      <StomatologiaDziecieca/>
+      <Protetyka/>
+      <CustomFooter/>
     </PageContainer>
   );
 };

@@ -5,6 +5,7 @@ import PageContainer from '../components/pageContainer';
 import HeaderRow from '../components/headerRow';
 import DropdownMenu from '../components/dropdownMenu';
 import {Button, BlackButton, DashedButton} from '../components/buttons';
+import MenuButton from '../components/menuButton';
 import SmileSection from '../components/slides/smileSection';
 import FieldSection from '../components/slides/fieldSection';
 import RentgenSection from '../components/slides/rentgenSection';
@@ -19,6 +20,16 @@ const LandingPage: React.FC = () => {
   const menuRef = useRef<HTMLDivElement | null>(null);
 
   const [showDropdownMenu, setShowDropdownMenu] = useState<boolean>(false)
+
+  const scrollToTop = useCallback(() => {
+    setShowDropdownMenu(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+
+  const goToCennik = useCallback(() => {
+    setShowDropdownMenu(false)
+    navigate('/praxident/cennik')
+  }, [navigate])
 
   const scrollToSection = useCallback(() => {
     setShowDropdownMenu(false)
@@ -38,14 +49,21 @@ const LandingPage: React.FC = () => {
 
   return (
     <PageContainer>
-      <HeaderRow >
+      <HeaderRow>
         <PraxiLogo alt='praxident-logo' />
-          {/*<TransparentBox>
-            <Button>START</Button>
-            <DashedButton onClick={() => navigate('/praxident/cennik')}>ZABIEGI</DashedButton>
+        <nav className="hidden xl:flex items-center gap-2">
+          <Button onClick={scrollToTop}>START</Button>
+          <DashedButton onClick={goToCennik}>ZABIEGI</DashedButton>
+          <BlackButton onClick={scrollToSection}>KONTAKT</BlackButton>
+        </nav>
+        <MenuButton onClick={() => setShowDropdownMenu(!showDropdownMenu)}/>
+        {showDropdownMenu && (
+          <DropdownMenu ref={menuRef} relativeY={50}>
+            <Button onClick={scrollToTop}>START</Button>
+            <DashedButton onClick={goToCennik}>ZABIEGI</DashedButton>
             <BlackButton onClick={scrollToSection}>KONTAKT</BlackButton>
-          </TransparentBox>
-          <MenuButton onClick={() => setShowDropdownMenu(!showDropdownMenu)}/>*/}
+          </DropdownMenu>
+        )}
       </HeaderRow>
       <div className={'w-full overflow-hidden'}>
         <div>
@@ -54,17 +72,12 @@ const LandingPage: React.FC = () => {
           <RentgenSection/>
           <RegistrationSlide/>
           <MapSlide/>
-          <ContactSection/>
+          <div ref={kontaktRef}>
+            <ContactSection/>
+          </div>
         </div>
       </div>
       <CustomFooter/>
-      {
-        showDropdownMenu && <DropdownMenu ref={menuRef} relativeY={50}>
-            <Button>START</Button>
-            <DashedButton onClick={() => navigate('/praxident/cennik')}>ZABIEGI</DashedButton>
-            <BlackButton onClick={scrollToSection}>KONTAKT</BlackButton>
-          </DropdownMenu>
-      }
     </PageContainer>
   );
 };

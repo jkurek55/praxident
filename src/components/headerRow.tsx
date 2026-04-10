@@ -9,9 +9,12 @@ interface headerRowProps{
 
 const HeaderRow: React.FC<headerRowProps> = ({children, className}) => {
     return (
-        <div className={`flex justify-between ${className}`}>
+        <header className={`sticky top-0 z-50 flex justify-between items-center
+            bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100
+            px-4 sm:px-6 lg:px-12 py-3
+            ${className}`}>
             {children}
-        </div>
+        </header>
     )
 }
 
